@@ -19,23 +19,34 @@ namespace listview
 
             //Dane("dane.txt");
             Dane2("dane.json");
+            WriteLineAsync("test.txt", "kurwa działaj");
         }
+
+
+        private async Task WriteLineAsync(string fileName, string text)
+        {
+            string dir = FileSystem.AppDataDirectory;
+            string path = Path.Combine(dir, "test.txt");
+            using StreamWriter writer = new StreamWriter(path, append: true);
+            writer.Write('Q');
+            dir = FileSystem.AppDataDirectory;
+
+            StreamReader reader = new StreamReader(path);
+            string content = await reader.ReadToEndAsync();
+            var tmp = "skdofh ";
+            // DEBUG: confirm write
+        }
+
         public async void Dane(string nazwa)
         {
-            using var resourceStream = await FileSystem.OpenAppPackageFileAsync(nazwa);
-            string path="";
-            if (resourceStream is FileStream)
+            using var stream = await FileSystem.OpenAppPackageFileAsync(nazwa);
+            using var reader = new StreamReader(stream);
+
+            string? line;
+            while ((line = reader.ReadLine()) != null)
             {
-                path = (resourceStream as FileStream).Name;
-            }
-             StreamReader reader = new StreamReader(path);
-              string tmp = reader.ReadLine();
-             while ( tmp != null)
-            {
-                string[] tmp2 = tmp.Split(',');
-                
-                dane.Add(new Foto(tmp2[0], tmp2[1]));
-                tmp = reader.ReadLine();
+                var parts = line.Split(',');
+                dane.Add(new Foto(parts[0], parts[1]));
             }
         }
         public async void Dane2(string nazwa)

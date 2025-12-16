@@ -10,9 +10,12 @@
                 <ListView.ItemTemplate>
                     <DataTemplate >
                         <ViewCell>
-                            <VerticalStackLayout>
+                            <VerticalStackLayout >                               
+                                <Image Source="{Binding fot}" HeightRequest="50"/>
+
+                                <Label Text="{Binding fot}" TextColor="Red"/>
                                 <Label Text="{Binding o}"/>
-                                <Image Source="{Binding fot}" WidthRequest="100" HeightRequest="100"/>
+                                
                             </VerticalStackLayout>
                         </ViewCell>
                         
